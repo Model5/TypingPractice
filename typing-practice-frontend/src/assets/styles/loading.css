@@ -1,0 +1,16 @@
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fafafa;
+    z-index: 917867;
+    transition: 1s ease;
+    text-align: center;
+    padding-top: 250px;
+}
+
+.loading_out {
+    transform: translateY(100%);
+}

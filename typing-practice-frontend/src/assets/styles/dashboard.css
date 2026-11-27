@@ -1,0 +1,82 @@
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+}
+.card {
+    background: #fff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    height: 100vh;
+    margin: 20px;
+}
+h2 {
+    margin: 0;
+    font-size: 48px;
+    font-weight: 600;
+    display: block;
+}
+.sub {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 24px;
+    margin-top: 16px;
+    display: block;
+}
+.navbar{
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    background: #488fff;
+    border-radius: 5px;
+    width: 100%;
+    z-index: 999;
+    position: sticky;
+}
+.navbar-item{
+    float: left;
+}
+.navbar-item.active{
+    background: #80b0ff;
+    color: #fff;
+}
+.navbar-item a:hover{
+    background: #ffffff;
+    color: #488fff;
+}
+.navbar-item a{
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    transition: 200ms;
+    border: none;
+    display: block;
+}
+.data h3{
+    margin: 0;
+    font-size: 32px;
+    font-weight: 580;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 8px;
+}
+button:disabled {
+    background: #93c5fd;
+}
+button.secondary {
+    background: #6b7280;
+    margin-top: 12px;
+}

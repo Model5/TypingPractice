@@ -1,0 +1,236 @@
+.practice-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.practice-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #111827;
+}
+
+.reset-progress {
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    color: #6b7280;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    width: auto;
+}
+.reset-progress:hover {
+    border-color: #dc2626;
+    color: #dc2626;
+    background: transparent;
+}
+
+.target-text {
+    font-size: 18px;
+    line-height: 1.9;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+    max-height: 320px;
+    overflow-y: auto;
+    word-break: break-word;
+    white-space: pre-wrap;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.target-text span.correct { color: #16a34a; }
+.target-text span.wrong   { color: #dc2626; background: #fee2e2; border-radius: 2px; }
+.target-text span.pending { color: #9ca3af; }
+
+.practice-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    outline: none;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+    transition: 150ms;
+}
+.practice-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.practice-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.practice-actions button {
+    width: auto;
+    padding: 10px 24px;
+}
+
+.stats {
+    display: flex;
+    gap: 24px;
+    padding: 16px 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
+}
+.stats span {
+    font-size: 14px;
+    color: #4b5563;
+}
+.stats strong {
+    color: #111827;
+}
+
+.result-panel {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+.result-panel h3 {
+    margin: 0 0 8px;
+    color: #065f46;
+}
+.result-panel p {
+    margin: 0;
+    color: #047857;
+    font-size: 14px;
+}
+
+.ghost-btn {
+    background: #317fff;
+    padding: 8px 16px;
+    margin: 4px;
+    border: none;
+    color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.08);
+    cursor: pointer;
+    transition: 150ms;
+}
+
+.ghost-btn:hover {
+    background: #629eff;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.04);
+    transform: translate(0px,-2px);
+}
+
+.ghost-btn:active {
+    background: #009ef1;
+    transform: translate(0px,3px);
+}
+
+.start {
+    background: #317fff;
+    padding: 24px 32px;
+    margin: 4px;
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.08);
+    transition: 150ms;
+}
+
+.start:hover {
+    background: #009ef1;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.04);
+    transform: translate(0px,-2px);
+}
+
+.start:active {
+    background: #009ef1;
+    transform: translate(0px,3px);
+}
+
+.reset {
+    background: #ffffff;
+    padding: 12px 24px;
+    margin: 4px;
+    border-style: solid;
+    border-color: #53beff;
+    color: #53beff;
+    border-radius: 4px;
+    transition: 250ms;
+}
+
+.reset:hover {
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.reset:active {
+    border-color: #a60000;
+    color: #a60000;
+    transform: translate(0px,3px);
+}
+
+.target-text span.current {
+    border-left: 2px solid #3b82f6;
+    animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.practice-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.practice-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.practice-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.practice-side {
+    width: 320px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 24px;
+}
+
+.ghost-btn.danger {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #dc2626;
+    color: #dc2626;
+    background: #ffffff;
+}
+.ghost-btn.danger:hover {
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+@media (max-width: 900px) {
+    .practice-layout {
+        flex-direction: column;
+    }
+    .practice-side {
+        width: 100%;
+        position: static;
+    }
+}

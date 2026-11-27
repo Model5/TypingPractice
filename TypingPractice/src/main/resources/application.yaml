@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: TypingPractice
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/typing_login?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 1234567a
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+  global-config:
+    db-config:
+      id-type: auto
+
+file:
+  upload-path: D:/TypingPracticeDev/uploads/
+
+jwt:
+  secret: my-super-secret-key-for-login-demo-1234567890
+  expire-seconds: 604800
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
