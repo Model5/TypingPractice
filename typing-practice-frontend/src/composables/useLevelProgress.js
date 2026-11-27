@@ -22,6 +22,7 @@ function load(userId) {
 export function useLevelProgress() {
     const cleared = computed(() => progress.value.cleared)
 
+    /** 登录后调用，按当前用户加载进度 */
     function initForUser(userId) {
         progress.value = load(userId)
     }
