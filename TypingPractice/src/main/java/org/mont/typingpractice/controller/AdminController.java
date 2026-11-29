@@ -62,6 +62,7 @@ public class AdminController { //管理员控制器
             summary = "修改用户信息",
             description = "可修改昵称和角色。角色只允许 USER 或 ADMIN，传 null 表示不修改。"
     )
+
     @PutMapping("/user/{id}")
     public Result<Void> updateUser(
             @Parameter(description = "目标用户 ID", example = "2") @PathVariable Long id,
