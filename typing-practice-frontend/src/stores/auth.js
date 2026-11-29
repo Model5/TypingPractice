@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { getMeApi } from '../api/auth'
+import {useLevelProgress} from "../composables/useLevelProgress.js";
+import {getUserInfoApi} from "../api/user.js";
 
 export const useAuthStore = defineStore('auth', () => {
     const token = ref(localStorage.getItem('token') || '')
@@ -10,7 +11,8 @@ export const useAuthStore = defineStore('auth', () => {
     const isLoggedIn = computed(() => !!token.value)
     const role = ref(localStorage.getItem('role') || '')
 
-    function setLoginInfo(t, n, a, r) {
+    function setLoginInfo(t, n, a, r, userId) {
+        console.log('[setLoginInfo] 收到的 userId =', userId)
         token.value = t
         nickname.value = n
         avatar.value = a || ''
@@ -20,6 +22,8 @@ export const useAuthStore = defineStore('auth', () => {
         localStorage.setItem('nickname', n)
         localStorage.setItem('avatar', a || '')
         localStorage.setItem('role', r || 'USER')
+        const levelProgress = useLevelProgress()
+        levelProgress.initForUser(userId)
     }
 
     function setAvatar(a) {
@@ -37,13 +41,18 @@ export const useAuthStore = defineStore('auth', () => {
         localStorage.removeItem('nickname')
         localStorage.removeItem('avatar')
         localStorage.removeItem('role')
+
+        const { clearMemory } = useLevelProgress()
+        clearMemory()
     }
 
     async function checkAuth() {
         if (!token.value) return false
-        if (checked.value) return true
+        if (checked.value) {
+            return true
+        }
         try {
-            const res = await getMeApi()
+            const res = await getUserInfoApi()
             if (res.code === 200) {
                 if (res.data?.avatar) {
                     avatar.value = res.data.avatar
@@ -57,12 +66,17 @@ export const useAuthStore = defineStore('auth', () => {
                     role.value = res.data.role
                     localStorage.setItem('role', res.data.role)
                 }
+                if (res.data?.id) {
+                    const { initForUser } = useLevelProgress()
+                    initForUser(res.data.id)
+                }
                 checked.value = true
                 return true
             }
             logout()
             return false
         } catch {
+            console.error('[checkAuth] 异常:', e)
             logout()
             return false
         }
