@@ -213,11 +213,6 @@ onMounted(() => {
   if (levelId.value && !isUnlocked(levelId.value)) {
     router.replace('/levels')
   }
-
-  console.log('[调试] unlockedLevels =', unlockedLevels.value.map(l => l.id))
-  console.log('[调试] isUnlocked(1) =', isUnlocked(1))
-  console.log('[调试] isUnlocked(2) =', isUnlocked(2))
-  console.log('[调试] isUnlocked(3) =', isUnlocked(3))
 })
 
 const { records, best, reload: reloadHistory } = usePracticeHistory()

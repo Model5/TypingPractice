@@ -29,8 +29,7 @@ export function useLogin() {
             const res = await loginApi(form.value)
 
             if (res.code === 200) {
-                auth.setLoginInfo(res.data.token, res.data.nickname, res.data.avatar, res.data.role)
-                console.log(res.data.role)
+                auth.setLoginInfo(res.data.token, res.data.nickname, res.data.avatar, res.data.role, res.data.userId)
                 router.push(route.query.redirect || '/practice')
             } else {
                 msg.value = res.msg

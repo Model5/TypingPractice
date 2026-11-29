@@ -33,12 +33,12 @@ let ctx
 
 onMounted(() => {
   ctx = gsap.context(() => {
-    // 登录卡片：从左下角移动到原位
     gsap.from('.login-card', {
       opacity: 0,
       x: -80,
       y: 80,
       duration: 0.8,
+      delay: 0.4,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
     })
@@ -47,7 +47,7 @@ onMounted(() => {
       opacity: 0,
       y: -16,
       stagger: 0.1,
-      delay: 0.4,
+      delay: 0.75,
       duration: 0.5,
       ease: 'power2.out',
       clearProps: 'transform,opacity',
@@ -57,7 +57,7 @@ onMounted(() => {
       opacity: 0,
       x: 80,
       y: -80,
-      delay: 0.15,
+      delay: 0.45,
       duration: 0.8,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
@@ -67,7 +67,7 @@ onMounted(() => {
       opacity: 0,
       y: -12,
       stagger: 0.15,
-      delay: 0.55,
+      delay: 0.95,
       duration: 0.5,
       ease: 'power2.out',
       clearProps: 'transform,opacity',

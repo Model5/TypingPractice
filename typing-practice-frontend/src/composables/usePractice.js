@@ -88,9 +88,6 @@ export function usePractice(initialText, levelId = null, onSaved = null) {
                 totalChars: target.value.length,
                 wrongChars: wrongCount.value,
             })
-            console.log('[保存] res =', res)                          // ← 关键
-            console.log('[保存] typeof res =', typeof res)
-            console.log('[保存] res?.code =', res?.code, '| res?.msg =', res?.msg)
             if (res.code === 200) {
                 message.success('成绩已保存')
                 saved = true
