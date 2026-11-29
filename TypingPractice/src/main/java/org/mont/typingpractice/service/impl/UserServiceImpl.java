@@ -89,6 +89,9 @@ public class UserServiceImpl implements UserService {
         String token = jwtUtil.generateToken(user.getId() , user.getUsername(), user.getRole()); //获取token
         LoginResponse response = new LoginResponse(); //获取响应
 
+        response.setUserId(user.getId());
+        log.info("已设置响应用户id = {}", user.getId());
+
         response.setToken(token); //设置响应账户 Token
         log.info("已设置id为{}的响应账号的Token", user.getId());
 

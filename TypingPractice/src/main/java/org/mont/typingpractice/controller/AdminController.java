@@ -13,6 +13,7 @@ import org.mont.typingpractice.dto.AdminUpdateUserDTO;
 import org.mont.typingpractice.dto.AdminUserVO;
 import org.mont.typingpractice.entity.SysUser;
 import org.mont.typingpractice.mapper.SysUserMapper;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ import java.util.stream.Collectors;
 @RestController
 @Tag(name = "后台" , description = "管理员控制器, 可查看或修改用户信息")
 @RequestMapping("/api/admin")
-@RequireRole("ADMIN")
+@PreAuthorize("ADMIN")
 public class AdminController { //管理员控制器
 
     @Resource

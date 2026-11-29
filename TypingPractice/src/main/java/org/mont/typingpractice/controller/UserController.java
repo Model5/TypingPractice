@@ -13,6 +13,7 @@ import org.mont.typingpractice.dto.UpdateNicknameDTO;
 import org.mont.typingpractice.dto.UpdatePasswordDTO;
 import org.mont.typingpractice.entity.SysUser;
 import org.mont.typingpractice.service.UserService;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -30,8 +31,8 @@ public class UserController {
 
     @Operation(summary = "获取当前用户信息", description = "返回 id、username、nickname、avatar、role、status、createTime，password 置 null 不返回")
     @GetMapping("/info")
-    public Result<SysUser> info(HttpServletRequest request) {
-        Long userId = (Long) request.getAttribute("userId");
+    public Result<SysUser> info(Authentication authentication) {
+        Long userId = (Long) authentication.getDetails();
         SysUser u = userService.getUserInfo(userId);
         if (u != null) {
             u.setPassword(null);
@@ -44,24 +45,24 @@ public class UserController {
     @PostMapping("/avatar")
     public Result<String> uploadAvatar(
             @Parameter(description = "头像文件，字段名必须是 file") @RequestParam("file") MultipartFile file,
-            HttpServletRequest request) {
-        Long userId = (Long) request.getAttribute("userId");
+            Authentication authentication) {
+        Long userId = (Long) authentication.getDetails();
         log.info("用户 id={} 上传头像", userId);
         return userService.uploadAvatar(userId, file);
     }
 
     @Operation(summary = "修改昵称", description = "昵称不能为空")
     @PutMapping("/nickname")
-    public Result<Void> updateNickname(@RequestBody UpdateNicknameDTO dto, HttpServletRequest request) {
-        Long userId = (Long) request.getAttribute("userId");
+    public Result<Void> updateNickname(@RequestBody UpdateNicknameDTO dto, Authentication authentication) {
+        Long userId = (Long) authentication.getDetails();
         log.info("用户 id={} 修改昵称", userId);
         return userService.updateNickname(userId, dto.getNickname());
     }
 
     @Operation(summary = "修改密码", description = "需要提供原密码验证。修改成功后旧 token 仍然有效直到过期，建议前端强制退出重新登录")
     @PutMapping("/password")
-    public Result<Void> updatePassword(@RequestBody UpdatePasswordDTO dto, HttpServletRequest request) {
-        Long userId = (Long) request.getAttribute("userId");
+    public Result<Void> updatePassword(@RequestBody UpdatePasswordDTO dto, Authentication authentication) {
+        Long userId = (Long) authentication.getDetails();
         log.info("用户 id={} 修改密码", userId);
         return userService.updatePassword(userId, dto.getOldPassword(), dto.getNewPassword());
     }
@@ -71,8 +72,8 @@ public class UserController {
     public Result<Void> deleteAccount(
             @Parameter(description = "请求体 {\"password\": \"原密码\"}", example = "{\"password\": \"123456\"}")
             @RequestBody Map<String, String> body,
-            HttpServletRequest request) {
-        Long userId = (Long) request.getAttribute("userId");
+            Authentication authentication) {
+        Long userId = (Long) authentication.getDetails();
         return userService.deleteAccount(userId, body.get("password"));
     }
 

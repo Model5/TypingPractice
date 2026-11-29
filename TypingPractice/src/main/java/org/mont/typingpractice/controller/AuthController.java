@@ -5,11 +5,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.mont.typingpractice.common.Result;
 import org.mont.typingpractice.dto.LoginRequest;
 import org.mont.typingpractice.dto.LoginResponse;
 import org.mont.typingpractice.dto.RegisterDTO;
+import org.mont.typingpractice.entity.SysUser;
 import org.mont.typingpractice.service.UserService;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,14 +36,5 @@ public class AuthController {
     public Result<LoginResponse> login(@RequestBody LoginRequest request) {
         log.info("接收到登录请求");
         return userService.login(request);
-    }
-
-    @Operation(summary = "当前用户", description = "需要 token。返回 JWT 中的用户名，用于验证 token 是否有效。")
-    @SecurityRequirement(name = "Bearer")
-    @GetMapping("/me")   // ← 原来写的是 "me"，少了斜杠，已补上
-    public Result<String> me(
-            @Parameter(hidden = true) @RequestAttribute("username") String name) {
-        log.info("接收到 me 请求");
-        return Result.ok("success", "当前登录用户: " + name);
     }
 }
