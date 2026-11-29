@@ -13,6 +13,9 @@ spring:
       max-file-size: 5MB
       max-request-size: 10MB
 
+  profiles:
+    active: dev
+
 server:
   port: 8080
 
@@ -37,3 +40,15 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
+
+management:
+  server:
+    port: 8080
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,metrics
+  metrics:
+    enable:
+      all : true
+
